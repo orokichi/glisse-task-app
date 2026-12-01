@@ -1,0 +1,268 @@
+:root {
+  --lg-fill: #2f6bff;
+  --lg-on: #2f6bff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: #1c1c1e;
+  min-height: 100vh;
+}
+
+/* Glisse のガラスが屈折させる背後の景色（ Ventura 風の抽象グラデーション） */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(120% 90% at 12% 8%, rgba(255, 190, 90, 0.95) 0%, rgba(255, 190, 90, 0) 55%),
+    radial-gradient(110% 85% at 88% 14%, rgba(255, 90, 150, 0.85) 0%, rgba(255, 90, 150, 0) 55%),
+    radial-gradient(120% 100% at 78% 88%, rgba(90, 120, 255, 0.9) 0%, rgba(90, 120, 255, 0) 60%),
+    radial-gradient(130% 110% at 18% 92%, rgba(40, 180, 255, 0.85) 0%, rgba(40, 180, 255, 0) 55%),
+    linear-gradient(160deg, #3345c9 0%, #7a4fd0 42%, #d05a9e 72%, #f59a5a 100%);
+  background-size: 140% 140%;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    background-position:
+      0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%;
+  }
+  to {
+    background-position:
+      14% 10%, 86% 12%, 84% 88%, 12% 84%, 40% 46%;
+  }
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.title-block p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.theme-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.toolbar-row .search-grow {
+  flex: 1 1 200px;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+}
+
+.stats .count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progress-wrap {
+  flex: 1;
+}
+
+.composer {
+  border-radius: 24px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.composer h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.composer-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.composer-fields .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.composer-fields .grow {
+  flex: 1 1 160px;
+}
+
+.field-label {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.date-input {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.32);
+  color: inherit;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-card {
+  border-radius: 20px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.task-title.done {
+  text-decoration: line-through;
+  opacity: 0.62;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.task-meta .overdue {
+  color: #ffb3b3;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.priority-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.priority-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.empty {
+  border-radius: 20px;
+  padding: 28px 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-note {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.footer-note a {
+  color: inherit;
+}
+
+@media (max-width: 560px) {
+  .title-block h1 {
+    font-size: 22px;
+  }
+  .composer {
+    padding: 12px;
+  }
+}
